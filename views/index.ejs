@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📚 Book Library</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>📚 My Book Library</h1>
+      <p class="subtitle">A simple CRUD app built with Node, Express &amp; MongoDB</p>
+    </header>
+
+    <main>
+      <!-- ── ADD BOOK FORM ────────────────────────────────────── -->
+      <section class="card form-card">
+        <h2>Add a New Book</h2>
+        <form action="/books" method="POST">
+          <div class="form-row">
+            <input type="text" name="title"  placeholder="Title"  required />
+            <input type="text" name="author" placeholder="Author" required />
+            <input type="text" name="genre"  placeholder="Genre"  required />
+            <button type="submit" class="btn btn-add">＋ Add Book</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ── BOOK LIST ────────────────────────────────────────── -->
+      <section class="book-list">
+        <h2>Your Collection <span class="count">(<%= books.length %> books)</span></h2>
+
+        <% if (books.length === 0) { %>
+          <p class="empty">No books yet — add one above!</p>
+        <% } %>
+
+        <% for (let i = 0; i < books.length; i++) { %>
+          <div class="card book-card" id="book-<%= books[i]._id %>">
+            <!-- VIEW MODE -->
+            <div class="view-mode">
+              <div class="book-info">
+                <span class="book-title"><%= books[i].title %></span>
+                <span class="book-meta">by <em><%= books[i].author %></em> &nbsp;·&nbsp; <%= books[i].genre %></span>
+              </div>
+              <div class="book-actions">
+                <button class="btn btn-edit" onclick="showEditForm('<%= books[i]._id %>')">✏️ Edit</button>
+                <button class="btn btn-delete" onclick="deleteBook('<%= books[i]._id %>')">🗑 Delete</button>
+              </div>
+            </div>
+
+            <!-- EDIT MODE (hidden by default) -->
+            <div class="edit-mode" id="edit-<%= books[i]._id %>" style="display:none;">
+              <div class="form-row">
+                <input type="text" id="edit-title-<%= books[i]._id %>"  value="<%= books[i].title %>"  placeholder="Title" />
+                <input type="text" id="edit-author-<%= books[i]._id %>" value="<%= books[i].author %>" placeholder="Author" />
+                <input type="text" id="edit-genre-<%= books[i]._id %>"  value="<%= books[i].genre %>"  placeholder="Genre" />
+                <button class="btn btn-save"   onclick="saveEdit('<%= books[i]._id %>')">💾 Save</button>
+                <button class="btn btn-cancel" onclick="cancelEdit('<%= books[i]._id %>')">✖ Cancel</button>
+              </div>
+            </div>
+          </div>
+        <% } %>
+      </section>
+    </main>
+
+    <script src="/main.js"></script>
+  </body>
+</html>
